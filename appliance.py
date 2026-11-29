@@ -51,3 +51,19 @@ class appliance:
                         #method to be overriden 
                         def get_type(self):
                             return"general appliance"
+         #child class 1 
+        class TV(appliance):
+            def get_type(self):
+                return "television"
+            #child class 2 
+            class AC(appliance):
+                def get_type(self):
+                    return "air conditioner"
+                #child class 3 
+                class frige(appliance):
+                    def get_type(self):
+                        return "refrigerator"
+                    # child class 4 
+                    class washingmachine(appliance):
+                        def get_type(self):
+                            return "washing machine"                
