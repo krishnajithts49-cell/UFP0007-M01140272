@@ -83,3 +83,21 @@ def save_data(appliances):
 
     except (OSError, csv.Error):
         print("Error saving data.")
+       # Get a valid number from the user
+def get_number(message, minimum, maximum=None):
+
+    while True:
+        try:
+            number = float(input(message))
+
+            if number < minimum:
+                print("Value is too small.")
+
+            elif maximum is not None and number > maximum:
+                print("Value is too large.")
+
+            else:
+                return number
+
+        except ValueError:
+            print("Please enter a valid number.")
