@@ -22,3 +22,64 @@ SAVED_TYPES = {
     "Refrigerator": Fridge,
     "Washing Machine": WashingMachine
 }
+def load_data(appliances):
+
+    if not os.path.exists(FILE_NAME):
+        return
+
+    try:
+        with open(FILE_NAME, "r", newline="") as file:
+
+            reader = csv.DictReader(file)
+
+            for row in reader:
+                try:
+                    # Identify the correct appliance class
+                    appliance_class = SAVED_TYPES[row["type"]]
+
+                    appliance = appliance_class(
+                        row["name"],
+                        float(row["power"]),
+                        float(row["usage_time"]),
+                        float(row["rate"])
+                    )
+
+                    appliances.append(appliance)
+
+                except (ValueError, KeyError):
+                    print("Skipped invalid saved record.")
+
+        print("Saved data loaded successfully.")
+    
+    except (OSError, csv.Error):
+        print("Could not load the saved file.")
+def save_data(appliances):
+    try:
+        with open(FILE_NAME, "w", newline="") as file:
+
+            fieldnames = [
+                "type", "name", "power",
+                "usage_time", "rate"
+            ]
+
+            writer = csv.DictWriter(
+                file,
+                fieldnames=fieldnames
+            )
+
+            writer.writeheader()
+
+            for appliance in appliances:
+
+                writer.writerow({
+                    "type": appliance.get_type(),
+                    "name": appliance.get_name(),
+                    "power": appliance.get_power(),
+                    "usage_time": appliance.get_usage_time(),
+                    "rate": appliance.get_electricity_rate()
+                })
+
+        print("Data saved successfully.")
+
+    except (OSError, csv.Error):
+        print("Error saving data.")
