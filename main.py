@@ -1,5 +1,5 @@
 # main.py
-
+from appliance import TV,AC,Fridge,WashingMachine
 import csv
 import os
 
@@ -101,3 +101,35 @@ def get_number(message, minimum, maximum=None):
 
         except ValueError:
             print("Please enter a valid number.")
+            # Add a new appliance
+def add_appliance(appliances):
+
+    print("\n--- ADD APPLIANCE ---")
+    print("1. Television")
+    print("2. Air Conditioner")
+    print("3. Refrigerator")
+    print("4. Washing Machine")
+
+    choice = input("Choose appliance type: ").strip()
+
+    if choice not in APPLIANCE_TYPES:
+        print("Invalid appliance type.")
+        return
+
+    name = input("Enter appliance name: ").strip()
+
+    power = get_number("Enter power (Watts): ", 0.01)
+    usage = get_number("Daily usage (Hours): ", 0, 24)
+    rate = get_number("Electricity rate per kWh: ", 0)
+
+    try:
+        appliance = APPLIANCE_TYPES[choice](
+            name, power, usage, rate
+        )
+
+        appliances.append(appliance)
+        save_data(appliances)
+        print("Appliance added successfully.")
+    
+    except ValueError as error:
+        print("Error:", error)
