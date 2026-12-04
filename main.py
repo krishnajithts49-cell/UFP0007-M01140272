@@ -196,3 +196,68 @@ def search_appliance(appliances):
 
     if not found:
         print("Appliance not found.")
+        # Update appliance information
+def update_appliance(appliances):
+
+    view_appliances(appliances)
+
+    if not appliances:
+        return
+
+    try:
+        number = int(
+            input("\nEnter appliance number to update: ")
+        )
+
+        if number < 1 or number > len(appliances):
+            print("Invalid appliance number.")
+            return
+
+        appliance = appliances[number - 1]
+
+        print("\n1. Update name")
+        print("2. Update power")
+        print("3. Update daily usage time")
+        print("4. Update electricity rate")
+
+        choice = input("Choose what to update: ").strip()
+
+        if choice == "1":
+
+            name = input("Enter new name: ").strip()
+            appliance.update_name(name)
+
+        elif choice == "2":
+
+            power = get_number(
+                "Enter new power (Watts): ", 0.01
+            )
+
+            appliance.update_power(power)
+
+        elif choice == "3":
+
+            usage = get_number(
+                "Enter new daily usage (Hours): ", 0, 24
+            )
+
+            appliance.update_usage_time(usage)
+
+        elif choice == "4":
+
+            rate = get_number(
+                "Enter new electricity rate: ", 0
+            )
+
+            appliance.update_electricity_rate(rate)
+
+        else:
+            print("Invalid choice.")
+            return
+
+        save_data(appliances)
+
+        print("Appliance updated successfully.")
+
+    except ValueError as error:
+        print("Invalid input:", error)
