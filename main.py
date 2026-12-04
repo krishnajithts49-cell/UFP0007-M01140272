@@ -261,3 +261,32 @@ def update_appliance(appliances):
 
     except ValueError as error:
         print("Invalid input:", error)
+      # Remove an appliance
+def remove_appliance(appliances):
+
+    view_appliances(appliances)
+
+    if not appliances:
+        return
+
+    try:
+        number = int(
+            input("\nEnter appliance number to remove: ")
+        )
+
+        if number < 1 or number > len(appliances):
+            print("Invalid appliance number.")
+            return
+
+        removed = appliances.pop(number - 1)
+
+        save_data(appliances)
+
+        print(
+            removed.get_name(),
+            "removed successfully."
+        )
+
+    except ValueError:
+        print("Please enter a valid number.")
+
