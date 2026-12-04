@@ -133,3 +133,66 @@ def add_appliance(appliances):
     
     except ValueError as error:
         print("Error:", error)
+        # View all appliances
+def view_appliances(appliances):
+
+    print("\n--- REGISTERED APPLIANCES ---")
+
+    if not appliances:
+        print("No appliances registered.")
+        return
+
+    for index, appliance in enumerate(appliances, start=1):
+
+        print("\nAppliance number:", index)
+        print("Type:", appliance.get_type())
+        print("Name:", appliance.get_name())
+        print("Power:", appliance.get_power(), "Watts")
+        print("Daily usage:", appliance.get_usage_time(), "Hours")
+
+        print(
+            "Energy:",
+            round(appliance.calculate_energy(), 2),
+            "kWh"
+        )
+
+        print(
+            "Cost:",
+            round(appliance.calculate_cost(), 2)
+        )
+               # Search for an appliance
+def search_appliance(appliances):
+
+    search_name = input(
+        "Enter appliance name to search: "
+    ).strip().lower()
+
+    if not search_name:
+        print("Search name cannot be empty.")
+        return
+
+    found = False
+
+    for appliance in appliances:
+
+        if search_name in appliance.get_name().lower():
+
+            print("\nAppliance found!")
+            print("Name:", appliance.get_name())
+            print("Type:", appliance.get_type())
+
+            print(
+                "Energy:",
+                round(appliance.calculate_energy(), 2),
+                "kWh"
+            )
+
+            print(
+                "Cost:",
+                round(appliance.calculate_cost(), 2)
+            )
+
+            found = True
+
+    if not found:
+        print("Appliance not found.")
