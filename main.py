@@ -338,4 +338,65 @@ def display_report(appliances):
     )
 
     print("=========================================")
+    # Main menu
+def main():
+
+    appliances = []
+
+    # Load previously saved data
+    load_data(appliances)
+
+    while True:
+
+        print("\n================================")
+        print("       HOME ENERGY MONITOR")
+        print("================================")
+
+        print("1. Add appliance")
+        print("2. View appliances")
+        print("3. Update appliance")
+        print("4. Search appliance")
+        print("5. Remove appliance")
+        print("6. Display daily energy report")
+        print("7. Save data")
+        print("8. Exit")
+
+        print("================================")
+
+        choice = input("Enter your choice: ").strip()
+
+        if choice == "1":
+            add_appliance(appliances)
+
+        elif choice == "2":
+            view_appliances(appliances)
+
+        elif choice == "3":
+            update_appliance(appliances)
+
+        elif choice == "4":
+            search_appliance(appliances)
+
+        elif choice == "5":
+            remove_appliance(appliances)
+
+        elif choice == "6":
+            display_report(appliances)
+
+        elif choice == "7":
+            save_data(appliances)
+
+        elif choice == "8":
+
+            save_data(appliances)
+
+            print(
+                "Thank you for using Home Energy Monitor!"
+            )
+
+            break
+
+        else:
+            print("Invalid choice. Please try again.")
+
 
