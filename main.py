@@ -289,4 +289,53 @@ def remove_appliance(appliances):
 
     except ValueError:
         print("Please enter a valid number.")
+        # Display daily energy report
+def display_report(appliances):
+
+    if not appliances:
+        print("No appliances registered.")
+        return
+
+    total_energy = 0
+    total_cost = 0
+
+    print("\n========== DAILY ENERGY REPORT ==========")
+
+    for appliance in appliances:
+
+        energy = appliance.calculate_energy()
+        cost = appliance.calculate_cost()
+
+        total_energy += energy
+        total_cost += cost
+
+        # Polymorphism ,,each child class has its own type
+        print("\nAppliance:", appliance.get_type())
+        print("Name:", appliance.get_name())
+
+        print(
+            "Energy:",
+            round(energy, 2),
+            "kWh"
+        )
+
+        print(
+            "Cost:",
+            round(cost, 2)
+        )
+
+    print("\n=========================================")
+
+    print(
+        "TOTAL DAILY ENERGY:",
+        round(total_energy, 2),
+        "kWh"
+    )
+
+    print(
+        "TOTAL DAILY COST:",
+        round(total_cost, 2)
+    )
+
+    print("=========================================")
 
