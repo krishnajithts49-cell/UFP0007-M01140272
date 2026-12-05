@@ -1,8 +1,8 @@
 # UFP0007-M01140272
 # PYTHON BASED HOME ENERGY MONITER PROJECT FOR UFP007
-........................................PROJECT DISCRIPTION............................................... 
+## PROJECT DISCRIPTION 
 Home Energy Monitor is a console based python program which helps users to monitor the electricity used and cost of their household appliances. Users register their appliances with their power rating, daily usage in hours and electricity rate and the program calculates daily energy usage (kWh) and daily cost. All data is saved to a CSV format so it persists across sessions.The project demonstrates object-oriented programming (inheritance, encapsulation, and polymorphism), input validation, menu-driven design, and file handling
-.................................FEATURES OF HOME ENERGY MONITOR...........................
+## FEATURES OF HOME ENERGY MONITOR
  Add Appliances: Users can easily add household appliances to the system, such as televisions, air conditioners, refrigerators, and washing machines.
 
 View Appliances: Users can view all the appliances they have added, along with how much energy each one uses and its estimated electricity cost.
@@ -20,7 +20,7 @@ Search Appliances: Users can quickly find an appliance by typing its name. The s
  Input Validation: The system checks the information entered by users to make sure it is correct. For example, it does not allow empty names, negative power values, usage hours below 0 or above 24, negative electricity rates, or invalid numbers.
 
  Error Handling: The system is designed to handle errors without suddenly closing. If some information in the saved file is incorrect, those records are skipped while the valid ones are kept. Any problems with opening or saving the file are also reported to the user
- ..............................How to Run............................
+ ## how to run 
 Download or clone the repository and make sure all files are in the same folder
 Open a terminal in that folder
 Run the program!!!
