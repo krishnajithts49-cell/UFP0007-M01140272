@@ -10,60 +10,59 @@ class appliance:
         self.update_power(power)
         self.update_usage_time(usage_time)
         self.update_electricity_rate(electricity_rate)
-
-        def get_name(self):
+    def get_name(self):
             return self._name
-        def get_power(self):
+    def get_power(self):
             return self._power
-        def get_usage_time(self):
+    def get_usage_time(self):
             return self._usage_time
-        def get_electricity_rate(self):
+    def get_electricity_rate(self):
             return self._electricity_rate
         # update methods 
 
-        def update_name(self,name):
+    def update_name(self,name):
             if not isinstance(name,str) or not name.strip():
                 raise ValueError("name cannot be empty!")
             self._name=name.strip()
 
-            def update_power(self,power):
+    def update_power(self,power):
                 power=float(power)
                 if power <=0:
                     raise ValueError("power must be greaterthan zero !")
                 self._power=power
-                def update_usage_time(self,usage_time):
+    def update_usage_time(self,usage_time):
                     usage_time=float(usage_time)
                     if usage_time <0 or usage_time>24:
                         raise ValueError("daily usage must be between o and 24 hours !")
-                    self.usage_time=usage_time
-                    def update_electricity_rate(self,rate):
+                    self._usage_time=usage_time
+    def update_electricity_rate(self,rate):
                         rate=float(rate)
                         if rate <0:
                             raise ValueError("electricity rate cannot be negative .")
                         self._electricity_rate=rate
                         # calculate daily energy 
 
-                        def calculate_energy(self):
+    def calculate_energy(self):
                             return (self._power*self._usage_time)/1000
                         # calculate daily cost 
-                        def calculate_cost(self):
+    def calculate_cost(self):
                             return self.calculate_energy()*self._electricity_rate
                         #method to be overriden 
-                        def get_type(self):
+    def get_type(self):
                             return"general appliance"
          #child class 1 
-        class TV(appliance):
-            def get_type(self):
-                return "television"
+class TV(appliance):
+ def get_type(self):
+     return "television"
             #child class 2 
-            class AC(appliance):
-                def get_type(self):
-                    return "air conditioner"
+class AC(appliance):
+ def get_type(self):
+     return "air conditioner"
                 #child class 3 
-                class frige(appliance):
-                    def get_type(self):
-                        return "refrigerator"
+class Fridge(appliance):
+ def get_type(self):
+     return "refrigerator"
                     # child class 4 
-                    class washingmachine(appliance):
-                        def get_type(self):
-                            return "washing machine"                
+class WashingMachine(appliance):
+ def get_type(self):
+     return "washing machine"                
